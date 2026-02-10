@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Web Developer | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#home" class="logo">Portfolio</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="admin.html" class="btn btn-sm btn-outline" id="admin-link">Dashboard</a></li>
+        <li id="auth-buttons">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-login">Sign in with Google</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-logout" hidden>Logout</button>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <h1 class="hero-title" id="hero-title">Freelance Web Developer</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Building modern websites for businesses. Cake shops, bakeries, stores & more.</p>
+        <a href="#portfolio" class="btn btn-primary btn-lg">View My Work</a>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">Websites Sold</h2>
+        <p class="section-subtitle">Projects delivered to clients</p>
+        <div class="portfolio-grid" id="portfolio-grid">
+          <p class="loading" id="portfolio-loading">Loading portfolio...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <p class="about-text" id="about-text">
+            I'm a freelance web developer specializing in custom websites for small businesses. From cake shops to bakeries and online stores, I build fast, responsive sites that help you grow.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-info" id="contact-info">
+          <p>Email: <a href="mailto:bbavesh2007@gmail.com" id="contact-email">bbavesh2007@gmail.com</a></p>
+          <p>Phone: <a href="91+ 7092721715" id="contact-phone">+91 7092721715</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Freelance Web Developer. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

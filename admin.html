@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a href="index.html" class="logo"><span>Portfolio</span> Admin</a>
+    <div class="admin-user-info" style="padding: 0 2rem 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem;">
+      <div style="color: var(--text-muted); font-size: 0.8rem;">Logged in as:</div>
+      <div id="admin-email" style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">Loading...</div>
+    </div>
+    <nav>
+      <a href="#" data-page="dashboard" class="active"><span>Dashboard</span></a>
+      <a href="#" data-page="add-sale"><span>Add Website Sale</span></a>
+      <a href="#" data-page="manage"><span>Manage Records</span></a>
+      <a href="#" data-page="edit-content"><span>Edit Portfolio Content</span></a>
+      <a href="index.html" id="admin-back">← <span>Back to site</span></a>
+    </nav>
+    <div class="sidebar-footer" style="padding: 0 1.5rem 1rem;">
+      <button type="button" class="btn btn-ghost btn-sm" id="admin-logout">Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div id="auth-loading" class="auth-loading">
+      <div class="spinner"></div>
+      <p>Checking authentication...</p>
+    </div>
+
+    <div id="admin-content" style="display: none;">
+      <!-- Dashboard -->
+      <div id="page-dashboard" class="admin-page active">
+        <h1>Dashboard</h1>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card"><div class="value" id="stat-total-sales">0</div><div class="label">Total Websites Sold</div></div>
+          <div class="stat-card"><div class="value" id="stat-total-earnings">₹0</div><div class="label">Total Earnings</div></div>
+          <div class="stat-card"><div class="value" id="stat-monthly">0</div><div class="label">This Month</div></div>
+        </div>
+        <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Recent Clients</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Client</th><th>Shop</th><th>Type</th><th>Price</th><th>Date</th></tr></thead>
+            <tbody id="recent-clients"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Website Sale -->
+      <div id="page-add-sale" class="admin-page">
+        <h1>Add Website Sale</h1>
+        <form id="form-add-sale" style="max-width: 520px;">
+          <div class="form-group">
+            <label for="clientName">Client name</label>
+            <input type="text" id="clientName" required />
+          </div>
+          <div class="form-group">
+            <label for="shopName">Shop name</label>
+            <input type="text" id="shopName" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" />
+          </div>
+          <div class="form-group">
+            <label for="websiteType">Website type</label>
+            <select id="websiteType">
+              <option value="cake shop">Cake shop</option>
+              <option value="bakery">Bakery</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="e-commerce">E-commerce</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="price">Price (₹)</label>
+            <input type="number" id="price" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="websiteLink">Website link</label>
+            <input type="url" id="websiteLink" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Sale</button>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Manage Records -->
+      <div id="page-manage" class="admin-page">
+        <h1>Manage Records</h1>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th><th>Shop</th><th>Type</th><th>Price</th><th>Date</th><th>Link</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manage-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Edit Portfolio Content -->
+      <div id="page-edit-content" class="admin-page">
+        <h1>Edit Portfolio Content</h1>
+        <form id="form-edit-content" style="max-width: 640px;">
+          <div class="form-group">
+            <label for="edit-heroTitle">Hero title</label>
+            <input type="text" id="edit-heroTitle" />
+          </div>
+          <div class="form-group">
+            <label for="edit-heroSubtitle">Hero subtitle</label>
+            <input type="text" id="edit-heroSubtitle" />
+          </div>
+          <div class="form-group">
+            <label for="edit-aboutText">About text</label>
+            <textarea id="edit-aboutText" rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edit-contactEmail">Contact email</label>
+            <input type="email" id="edit-contactEmail" />
+          </div>
+          <div class="form-group">
+            <label for="edit-contactPhone">Contact phone</label>
+            <input type="text" id="edit-contactPhone" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Content</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for editing a record -->
+  <div id="edit-modal" class="modal-overlay">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <h2 style="margin-bottom: 1rem;">Edit Record</h2>
+      <form id="form-edit-record">
+        <input type="hidden" id="edit-record-id" />
+        <div class="form-group"><label>Client name</label><input type="text" id="edit-clientName" /></div>
+        <div class="form-group"><label>Shop name</label><input type="text" id="edit-shopName" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="edit-phone" /></div>
+        <div class="form-group"><label>Website type</label>
+          <select id="edit-websiteType">
+            <option value="cake shop">Cake shop</option>
+            <option value="bakery">Bakery</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="e-commerce">E-commerce</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Price (₹)</label><input type="number" id="edit-price" min="0" /></div>
+        <div class="form-group"><label>Date</label><input type="date" id="edit-date" /></div>
+        <div class="form-group"><label>Website link</label><input type="url" id="edit-websiteLink" /></div>
+        <div class="form-group"><label>Notes</label><textarea id="edit-notes" rows="2"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Update</button>
+          <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
